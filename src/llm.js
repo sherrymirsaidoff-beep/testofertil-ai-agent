@@ -12,7 +12,7 @@ async function postJson(url, body, headers, timeoutMs) {
   });
   const text = await res.text();
   if (!res.ok) {
-    throw new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
+    throw new Error(`HTTP ${res.status}: ${text.slice(0, 2000)}`);
   }
   try {
     return JSON.parse(text);
@@ -39,23 +39,48 @@ async function callOpenAI(cfg, messages) {
   const { baseUrl, apiKey, model, timeoutMs } = cfg.openai;
   if (!apiKey) throw new Error('OPENAI_API_KEY bo\'sh. .env faylida kalitni yozing.');
   const headers = { authorization: `Bearer ${apiKey}` };
-  const body = { model, messages, temperature: 0.4, response_format: { type: 'json_object' } };
-  try {
-    const data = await postJson(`${baseUrl}/chat/completions`, body, headers, timeoutMs);
-    const content = data?.choices?.[0]?.message?.content;
-    if (!content) throw new Error('API bo\'sh javob qaytardi');
-    return content;
-  } catch (err) {
-    // Ba'zi bepul API'lar response_format ni qo'llamaydi: formatsiz qayta urinamiz.
-    if (/HTTP 400|HTTP 422/.test(String(err.message))) {
-      const { response_format: _drop, ...plain } = body;
-      const data = await postJson(`${baseUrl}/chat/completions`, plain, headers, timeoutMs);
+  // max_tokens cheklangan: bepul limit (daqiqada token) behuda sarflanmasin.
+  const body = { model, messages, temperature: 0.4, max_tokens: 450, response_format: { type: 'json_object' } };
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const data = await postJson(`${baseUrl}/chat/completions`, body, headers, timeoutMs);
       const content = data?.choices?.[0]?.message?.content;
       if (!content) throw new Error('API bo\'sh javob qaytardi');
       return content;
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err.message || '');
+      // Bepul limit (HTTP 429) tugasa, ozgina kutib qayta urinamiz (jami ~10 soniyagacha).
+      if (/HTTP 429/.test(msg) && attempt < 2) {
+        const m = msg.match(/try again in ([\d.]+)s/i);
+        const waitMs = Math.min(m ? Math.ceil(Number(m[1]) * 1000) : 2500, 6000);
+        await new Promise((r) => setTimeout(r, waitMs));
+        continue;
+      }
+      // Model JSON o'rniga oddiy matn yozib yuborsa: o'sha matnni javob sifatida qabul qilamiz.
+      if (/json_validate_failed/.test(msg)) {
+        const start = msg.indexOf('{');
+        if (start !== -1) {
+          try {
+            const bodyErr = JSON.parse(msg.slice(start));
+            const fg = bodyErr?.error?.failed_generation;
+            if (typeof fg === 'string' && fg.trim()) return JSON.stringify({ reply: fg.trim() });
+          } catch { /* pastga o'tamiz */ }
+        }
+      }
+      // Ba'zi bepul API'lar response_format ni qo'llamaydi: faqat shunday xatoda formatsiz qayta urinamiz.
+      if (/HTTP 400|HTTP 422/.test(msg) && /response_format|json_object|json_schema/i.test(msg)) {
+        const { response_format: _drop, ...plain } = body;
+        const data = await postJson(`${baseUrl}/chat/completions`, plain, headers, timeoutMs);
+        const content = data?.choices?.[0]?.message?.content;
+        if (!content) throw new Error('API bo\'sh javob qaytardi');
+        return content;
+      }
+      throw err;
     }
-    throw err;
   }
+  throw lastErr;
 }
 
 // Qaysi provayder haqiqatda ishlatilishini aytadi (offline bo'lsa null).

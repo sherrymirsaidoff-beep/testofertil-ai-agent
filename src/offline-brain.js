@@ -86,7 +86,7 @@ const RE = {
   think: /(o'ylab ko'raman|o'ylab ko'ray|keyinroq|keyin aytaman|keyinroq aytaman|hozir emas|o'ylab ko'riladi|maslahatlashib|keyin gaplashamiz)/,
   delivery: /(yetkaz|dostavka|kuryer|qachon kel|qachon yet|necha kunda|manzilgacha|olib ket|pochta|yuborasizmi|qanday keladi|necha kunda keladi)/,
   payment: /(to'lov|to'lovni|naqd|karta|plastik|click|payme|paynet|uzum|oldindan to'|bo'lib to'|nasiya|kredit|qanday to'lay)/,
-  composition: /(tarkib|ichida nima|nimadan|nimalardan|qanday modda|vitaminlar|sink|selen|karnitin|ekstrakt)/,
+  composition: /(tarkib|ichida nima|nimadan|nimalardan|qanday modda|vitaminlar|sink|selen|karnitin|ekstrakt|qanday ta'sir|qanday tasir|ta'siri qanday|tasiri qanday|qanday ishlaydi|foydasi|foyda|tarkibi qanday)/,
   usage: /(qanday ich|qanday ishlat|ishlatil|qabul qil|kuniga|me'yor|doza|necha kapsula|nechta kapsula|qancha kapsula|kapsula bor|flakon|necha marta|necha kun|qancha kun|qancha vaqt|necha oy|qachon ich|ovqatdan oldin|ovqatdan keyin|ichiladi|kursni)/,
   price: /(narx|necha pul|qancha|so'm|summa|chegirma|skidka|arzonroqmi|bahosi|tannarx)/,
   interest: /(nima bu|nima o'zi|bu nima|nima ekan|nima uchun|nimaga|haqida|aytib ber|ma'lumot|malumot|nima qiladi|foydasi|foyda|kimga|yordam beradi|tanishtir|qiziq|nimalar bor|gapirib ber|tavsif)/,
@@ -130,6 +130,27 @@ function priceLine(p, data, countryCode) {
 
 function deliveryText(p) {
   return [p.delivery, p.delivery_cost, p.delivery_note].filter(Boolean).join(' ');
+}
+
+// Tarkib va ta'sir haqida batafsil javob (yo'riqnomadagi ma'lumot asosida).
+function compositionText(p) {
+  const parts = [];
+  if (Array.isArray(p.ingredients) && p.ingredients.length) {
+    parts.push(`${p.name} tarkibi (1 kapsulada):`);
+    for (const ing of p.ingredients) {
+      const amount = ing.amount ? ` — ${ing.amount}` : '';
+      const effect = ing.effect ? `: ${ing.effect}` : '';
+      parts.push(`• ${ing.name}${amount}${effect}`);
+    }
+  } else if (p.composition) {
+    parts.push(`${p.name} tarkibi: ${p.composition}`);
+  } else {
+    return null;
+  }
+  if (p.effects_summary) parts.push(p.effects_summary);
+  else parts.push("Bu tabiiy qo'shimcha, dori emas va kasallikni davolamaydi.");
+  parts.push('Yana savolingiz bormi?');
+  return parts.join('\n');
 }
 
 function orderSummary(p, data, draft) {
@@ -228,11 +249,10 @@ function faqReply(t, data, p, cfg, countryCode) {
     };
   }
   if (has(RE.composition, t)) {
+    const txt = compositionText(p);
     return {
       intent: 'savol', stage: 'taqdimot',
-      reply: p.composition
-        ? `${p.name} tarkibi: ${p.composition} Bu tabiiy qo'shimcha, dori emas. Yana savolingiz bormi?`
-        : "Tarkib haqida aniq ma'lumotim yo'q, Sherryga uzataman.",
+      reply: txt || "Tarkib haqida aniq ma'lumotim yo'q, Sherryga uzataman.",
     };
   }
   if (has(RE.usage, t)) {

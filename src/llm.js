@@ -40,13 +40,19 @@ async function callOpenAI(cfg, messages) {
   if (!apiKey) throw new Error('OPENAI_API_KEY bo\'sh. .env faylida kalitni yozing.');
   const headers = { authorization: `Bearer ${apiKey}` };
   // max_tokens cheklangan: bepul limit (daqiqada token) behuda sarflanmasin.
-  const body = { model, messages, temperature: 0.4, max_tokens: 450, response_format: { type: 'json_object' } };
+  // 900: gpt-oss modeli fikrlashga ham token sarflaydi, 450 ba'zan yetmay qoladi.
+  const body = { model, messages, temperature: 0.4, max_tokens: 900, response_format: { type: 'json_object' } };
   let lastErr = null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
       const data = await postJson(`${baseUrl}/chat/completions`, body, headers, timeoutMs);
-      const content = data?.choices?.[0]?.message?.content;
+      const choice = data?.choices?.[0];
+      const content = choice?.message?.content;
       if (!content) throw new Error('API bo\'sh javob qaytardi');
+      // Token tugab, JSON o'rniga xato matni kelgan bo'lsa: offline javobga o'tamiz.
+      if (choice?.finish_reason === 'length' || /max completion tokens|failed_generation|output_parse_failed/i.test(content)) {
+        throw new Error('Model javobi tugallanmadi (token limiti)');
+      }
       return content;
     } catch (err) {
       lastErr = err;
@@ -65,7 +71,9 @@ async function callOpenAI(cfg, messages) {
           try {
             const bodyErr = JSON.parse(msg.slice(start));
             const fg = bodyErr?.error?.failed_generation;
-            if (typeof fg === 'string' && fg.trim()) return JSON.stringify({ reply: fg.trim() });
+            if (typeof fg === 'string' && fg.trim() && !/max completion tokens|failed_generation|output_parse_failed/i.test(fg)) {
+              return JSON.stringify({ reply: fg.trim() });
+            }
           } catch { /* pastga o'tamiz */ }
         }
       }

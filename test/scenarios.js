@@ -4,12 +4,13 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TEST_DATA_DIR = process.env.TEST_DATA_DIR || './data-test';
 process.env.LLM_PROVIDER = process.env.TEST_PROVIDER || 'offline';
 process.env.DATA_DIR = TEST_DATA_DIR;
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 fs.rmSync(path.resolve(root, TEST_DATA_DIR), { recursive: true, force: true });
 
 const { handleMessage } = await import('../src/agent.js');
@@ -54,6 +55,7 @@ const scenarios = [
       { text: 'Narxi qancha?', expect: /6[\s\u00a0]?500[\s\S]*qirg'iz somi/i, notExpect: /somoni|800\b/i },
       { text: '2 oylik qancha turadi?', expect: /11[\s\u00a0]?400[\s\S]*qirg'iz somi/i },
       { text: 'Tarkibi qanday?', expect: /tarkib/i },
+      { text: "Tarkibi qanday va qanday ta'sir qiladi?", expect: /Withania|ashvaganda[\s\S]*100 mg[\s\S]*Crocus|za'faron/i },
       { text: 'Nechta kapsula bor?', expect: /120[\s\S]*60|2 flakon[\s\S]*60[\s\S]*120/i },
       { text: 'Qancha kun ichiladi?', expect: /1 oy|4 kapsula/i },
       { text: 'Kuniga qanday ichiladi?', expect: /kuniga 4 kapsula[\s\S]*ertalab[\s\S]*kechqurun/i },
@@ -188,7 +190,7 @@ check(oTj.customer_phone === '+992931234567', 'Tojikiston buyurtmasida telefon r
 check(oTj.country === 'Tojikiston', 'Tojikiston buyurtmasida davlat noto\'g\'ri');
 check(oTj.currency === 'TJS', 'Tojikiston buyurtmasida valyuta noto\'g\'ri');
 check(oTj.quantity === 1, 'Tojikiston buyurtmasida miqdor noto\'g\'ri');
-check(oTj.unit_price === 800, 'Tojikiston birlik narxi noto\'g\'ri');
+check(oTj.unit_price === 800, 'Tojikiston buyurtmasida birlik narxi noto\'g\'ri');
 check(oTj.total === 800, 'Tojikiston jami summasi noto\'g\'ri (1 x 800 = 800)');
 
 const csv = fs.existsSync(csvFile) ? fs.readFileSync(csvFile, 'utf8') : '';

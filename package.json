@@ -1,0 +1,16 @@
+{
+  "name": "whatsapp-sotuv-agent",
+  "version": "1.0.0",
+  "description": "O'zbek tilida sotuv qiladigan WhatsApp agent (bepul AI + Meta Cloud API)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "web": "node src/server.js",
+    "chat": "node src/cli.js",
+    "test": "node test/scenarios.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

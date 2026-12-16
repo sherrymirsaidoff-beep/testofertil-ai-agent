@@ -48,7 +48,7 @@ export function getConfig() {
     openai: {
       baseUrl: (process.env.OPENAI_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/+$/, ''),
       apiKey: process.env.OPENAI_API_KEY || '',
-      model: process.env.OPENAI_MODEL || 'llama-3.3-70b-versatile',
+      model: process.env.OPENAI_MODEL || 'openai/gpt-oss-120b',
       timeoutMs: int(process.env.OPENAI_TIMEOUT_MS, 45000),
     },
     whatsapp: {

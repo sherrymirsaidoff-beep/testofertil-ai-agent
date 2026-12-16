@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: testofertil-ai-agent
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: AGENT_NAME
+        value: Dilnoza
+      - key: HANDOFF_CONTACT
+        value: Sherry Mirsaidoff (shu WhatsApp raqam)
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: OPENAI_MODEL
+        value: llama-3.3-70b-versatile
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        value: testofertil-verify-2026
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false

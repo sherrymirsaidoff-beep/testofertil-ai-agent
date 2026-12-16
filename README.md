@@ -28,7 +28,7 @@ Hamma narsa bepul ishlaydi:
 | `src/guard.js` | Xavfsizlik filtri: "davolaydi", "100% kafolat" kabi taqiqlangan gaplarni bloklaydi. |
 | `src/whatsapp.js` | WhatsApp'ga javob yuborish va Meta imzosini tekshirish. |
 | `src/cli.js` | Terminalda yozib sinash. |
-| `test/scenarios.js` | Mijoz rolida 5 ta suhbat ssenariysi va tekshiruvlar. |
+| `test/scenarios.js` | Mijoz rolida suhbat ssenariylari va tekshiruvlar. |
 | `public/index.html` | Brauzerda sinash sahifasi (chat). |
 | `data/` | Ish vaqtida yaratiladi: suhbatlar, buyurtmalar, Sherryga o'tkazilganlar. |
 
@@ -67,7 +67,7 @@ Hamma narsa bepul ishlaydi:
 Boshqa foydali buyruqlar:
 
 ```bash
-npm test        # mijoz rolida 5 ta ssenariyni avtomatik sinaydi
+npm test        # mijoz rolida ssenariylarni avtomatik sinaydi
 npm run chat    # terminalda yozib sinash (/reset — suhbatni tozalash)
 npm start       # veb-sahifa + WhatsApp webhook
 ```
@@ -134,10 +134,12 @@ Internet kerak, lekin kompyuter kuchsiz bo'lsa ham yaxshi va tez o'zbekcha javob
    LLM_PROVIDER=openai
    OPENAI_BASE_URL=https://api.groq.com/openai/v1
    OPENAI_API_KEY=sizning_kalitingiz
-   OPENAI_MODEL=llama-3.3-70b-versatile
+   OPENAI_MODEL=openai/gpt-oss-120b
    ```
 
 3. `npm start` ni qayta ishga tushiring. Sarlavhada "AI: openai" yoziladi.
+
+> **Muhim:** Groq'ning bepul tarifida model nomi va limitlar o'zgarib turadi. Hozir ishlaydigan model — `openai/gpt-oss-120b`. Model topilmasa, Groq saytidagi "Models" ro'yxatidan boshqa model nomini olib, `OPENAI_MODEL` ga yozing. Bepul limit (daqiqada ~8000 token) tugasa, agent xato bermaydi — avtomatik offline javobga o'tadi.
 
 **OpenRouter misoli:** [openrouter.ai](https://openrouter.ai) da kalit oling, model nomiga `:free` qo'yilgan bepul modelni yozing:
 

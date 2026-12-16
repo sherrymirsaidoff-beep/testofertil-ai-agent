@@ -1,0 +1,54 @@
+{
+  "_notes": "Sherry! Bu yerda TestoFertil Plus ning haqiqiy ma'lumotlari yozilgan. Narxlar ikki davlat uchun alohida: Qirg'iziston (KGS — qirg'iz somi) va Tojikiston (TJS — somoni). Yangi davlat qo'shmoqchi bo'lsangiz, countries ro'yxatiga vergul qo'yib yangi blok qo'shing. Narxni doim raqam bilan yozing. Hech qachon 'kasallikni davolaydi', 'sog'aytirib tashlaydi', '100% kafolat' deb yozmang: bu taqiqlangan so'zlar ro'yxatida bor.",
+  "currency": "KGS",
+  "countries": [
+    {
+      "code": "KG",
+      "name": "Qirg'iziston",
+      "currency": "KGS",
+      "currency_name": "qirg'iz somi",
+      "packages": [
+        { "id": "1-oy", "label": "1 oylik", "months": 1, "price": 6500 },
+        { "id": "2-oy", "label": "2 oylik", "months": 2, "price": 13000, "discount_price": 11400 },
+        { "id": "3-oy", "label": "3 oylik", "months": 3, "price": 19500, "discount_price": 14900 },
+        { "id": "4-oy", "label": "4 oylik", "months": 4, "price": 26000, "discount_price": 18900 }
+      ]
+    },
+    {
+      "code": "TJ",
+      "name": "Tojikiston",
+      "currency": "TJS",
+      "currency_name": "somoni",
+      "packages": [
+        { "id": "1-oy", "label": "1 oylik", "months": 1, "price": 800 },
+        { "id": "2-oy", "label": "2 oylik", "months": 2, "price": 1600, "discount_price": 1300 },
+        { "id": "3-oy", "label": "3 oylik", "months": 3, "price": 2400, "discount_price": 1800 },
+        { "id": "4-oy", "label": "4 oylik", "months": 4, "price": 3200, "discount_price": 2200 }
+      ]
+    }
+  ],
+  "disclaimer": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar va bolalar avval shifokor bilan maslahatlashsin.",
+  "products": [
+    {
+      "id": "testofertil-plus",
+      "name": "TestoFertil Plus",
+      "category": "Tabiiy qo'shimcha (erkaklar salomatligini qo'llab-quvvatlash uchun)",
+      "summary": "TestoFertil Plus — tabiiy giyohlardan tayyorlangan qo'shimcha. Erkaklar salomatligini qo'llab-quvvatlash uchun mo'ljallangan. Yo'nalishi: urologik muammolar, diabetdan keyin chiqqan jinsiy zaiflik, prostata va peshobdagi muammolar uchun qo'llab-quvvatlash.",
+      "composition": "Tabiiy giyohlardan tayyorlangan. Aniq tarkib ro'yxati hozircha berilmagan — uni Sherry aniqlashtiradi.",
+      "package_contents": "1 qutida 2 flakon bor, har birida 60 kapsula. Jami 120 kapsula. 1 quti 1 oyga yetadi.",
+      "usage": "Kuniga 4 kapsula: ertalab ovqatdan keyin 2 dona, kechqurun ovqatdan keyin 2 dona.",
+      "unit": "1 quti (2 flakon, 120 kapsula), 1 oyga yetadi",
+      "delivery": "Toshkent shahri bo'ylab 1-2 ish kunida, viloyatlarga 2-5 ish kunida yetkazamiz.",
+      "delivery_cost": "Yetkazib berish narxi manzilga qarab aniqlanadi va buyurtma tasdiqlanganda aytiladi.",
+      "delivery_note": "Buyurtma qabul qilingandan keyin Sherry mijoz bilan bog'lanib, aniq vaqtni kelishadi.",
+      "payment": "Naqd pul (yetkazib berishda) yoki karta orqali o'tkazma. Oldindan to'lov faqat mijozning o'zi xohlasa.",
+      "warnings": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar va bolalar avval shifokor bilan maslahatlashsin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Qanday ishlatiladi?",
+      "a": "1 qutida 2 flakon, har birida 60 kapsula — jami 120 kapsula. Kuniga 4 kapsula: ertalab ovqatdan keyin 2 dona, kechqurun ovqatdan keyin 2 dona. 1 quti 1 oyga yetadi."
+    }
+  ]
+}

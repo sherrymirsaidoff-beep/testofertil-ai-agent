@@ -1,5 +1,7 @@
 {
   "_notes": "Sherry! Bu yerda TestoFertil Plus ning haqiqiy ma'lumotlari yozilgan. Narxlar ikki davlat uchun alohida: Qirg'iziston (KGS — qirg'iz somi) va Tojikiston (TJS — somoni). Yangi davlat qo'shmoqchi bo'lsangiz, countries ro'yxatiga vergul qo'yib yangi blok qo'shing. Narxni doim raqam bilan yozing. Hech qachon 'kasallikni davolaydi', 'sog'aytirib tashlaydi', '100% kafolat' deb yozmang: bu taqiqlangan so'zlar ro'yxatida bor.",
+  "_composition_source": "Qadoqdagi 'Qo'llash bo'yicha yo'riqnoma' (rus/kyrgyz tilida). 1 kapsulada: Withania somnifera 100 mg, Centaurea behen 100 mg, Orchis mascula 100 mg, Crocus sativus 100 mg. Yordamchi moddalar: magniy stearati, sut shakari, maltodekstrin, mikrokristall sellyuloza.",
+  "_leaflet_usage": "Yo'riqnomada: kuniga 3 mahal 1 kapsuladan ovqatdan keyin, 2-3 oy. Hozircha agentda Sherry bergan ma'lumot ishlatiladi: kuniga 4 kapsula (ertalab 2, kechqurun 2). Sherry tasdiqlasin.",
   "currency": "KGS",
   "countries": [
     {
@@ -27,14 +29,37 @@
       ]
     }
   ],
-  "disclaimer": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar va bolalar avval shifokor bilan maslahatlashsin.",
+  "disclaimer": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar, allergiyasi bo'lganlar va 18 yoshgacha bo'lganlar avval shifokor bilan maslahatlashsin.",
   "products": [
     {
       "id": "testofertil-plus",
       "name": "TestoFertil Plus",
       "category": "Tabiiy qo'shimcha (erkaklar salomatligini qo'llab-quvvatlash uchun)",
       "summary": "TestoFertil Plus — tabiiy giyohlardan tayyorlangan qo'shimcha. Erkaklar salomatligini qo'llab-quvvatlash uchun mo'ljallangan. Yo'nalishi: urologik muammolar, diabetdan keyin chiqqan jinsiy zaiflik, prostata va peshobdagi muammolar uchun qo'llab-quvvatlash.",
-      "composition": "Tabiiy giyohlardan tayyorlangan. Aniq tarkib ro'yxati hozircha berilmagan — uni Sherry aniqlashtiradi.",
+      "composition": "1 kapsulada: Withania somnifera (ashvaganda) ildizi — 100 mg, Centaurea behen o'ti — 100 mg, Orchis mascula (salep) o'ti — 100 mg, Crocus sativus (za'faron) — 100 mg. Yordamchi moddalar: magniy stearati, sut shakari, maltodekstrin, mikrokristall sellyuloza.",
+      "ingredients": [
+        {
+          "name": "Withania somnifera (ashvaganda) ildizi",
+          "amount": "100 mg",
+          "effect": "Adaptogen o'simlik. Tananing stressga chidamini va umumiy quvvatni qo'llab-quvvatlashga yordam beradi. Erkaklar salomatligi va jinsiy quvvatni qo'llab-quvvatlashda ishlatiladi."
+        },
+        {
+          "name": "Centaurea behen o'ti",
+          "amount": "100 mg",
+          "effect": "Tarkibida flavonoidlar va glikozidlar bor. Tomirlar ohangini, qon aylanishini va yurak faoliyatini qo'llab-quvvatlashga yordam beradi. Tinchlantiruvchi xossasi bor, kayfiyat va uyquni yaxshilashga yordam beradi."
+        },
+        {
+          "name": "Orchis mascula (salep) o'ti",
+          "amount": "100 mg",
+          "effect": "Tarkibida o'simlik steroidlari bor. Jismoniy quvvat va energiyani, shuningdek erkaklar jinsiy salomatligini qo'llab-quvvatlashda ishlatiladi."
+        },
+        {
+          "name": "Crocus sativus (za'faron)",
+          "amount": "100 mg",
+          "effect": "Tarkibida flavonoidlar, selen, sink, magniy, kaltsiy, fosfor va B1, B2, B5, B9, B12, E, H, PP vitaminlari bor. Antioksidant xossasi bilan immunitet, ko'rish va yurak-tomir tizimini qo'llab-quvvatlashga yordam beradi."
+        }
+      ],
+      "effects_summary": "Yo'riqnomaga ko'ra, bu tabiiy qo'shimcha erkaklar salomatligini qo'llab-quvvatlash uchun ishlatiladi: umumiy quvvat, jismoniy chidam, qon aylanishi, kayfiyat va erkaklar jinsiy salomatligi. Tarkibida sink, selen, magniy va B guruh vitaminlari bor. Bu dori emas, kasallikni davolamaydi.",
       "package_contents": "1 qutida 2 flakon bor, har birida 60 kapsula. Jami 120 kapsula. 1 quti 1 oyga yetadi.",
       "usage": "Kuniga 4 kapsula: ertalab ovqatdan keyin 2 dona, kechqurun ovqatdan keyin 2 dona.",
       "unit": "1 quti (2 flakon, 120 kapsula), 1 oyga yetadi",
@@ -42,7 +67,7 @@
       "delivery_cost": "Yetkazib berish narxi manzilga qarab aniqlanadi va buyurtma tasdiqlanganda aytiladi.",
       "delivery_note": "Buyurtma qabul qilingandan keyin Sherry mijoz bilan bog'lanib, aniq vaqtni kelishadi.",
       "payment": "Naqd pul (yetkazib berishda) yoki karta orqali o'tkazma. Oldindan to'lov faqat mijozning o'zi xohlasa.",
-      "warnings": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar va bolalar avval shifokor bilan maslahatlashsin."
+      "warnings": "Bu tabiiy qo'shimcha, dori emas. Kasallikni davolamaydi. Homilador va emizikli ayollar, surunkali kasalligi bo'lganlar, dori ichayotganlar, allergiyasi bo'lganlar va 18 yoshgacha bo'lganlar avval shifokor bilan maslahatlashsin. Saqlash: quruq, yorug'lik tushmaydigan joyda, 25°C dan past haroratda."
     }
   ],
   "faq": [

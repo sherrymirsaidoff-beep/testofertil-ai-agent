@@ -41,6 +41,7 @@ async function processWhatsAppPayload(payload) {
   const msgs = extractIncomingMessages(payload);
   console.log('[whatsapp] webhook payload qabul qilindi. xabarlar soni:', msgs.length, 'entry:', (payload?.entry || []).length);
   if (msgs.length === 0) {
+    // Meta status yangilanishlari (delivered/read) yoki boshqa eventlar bo'lishi mumkin.
     const statuses = (payload?.entry || []).flatMap((e) => (e.changes || []).flatMap((c) => c.value?.statuses || []));
     if (statuses.length) console.log('[whatsapp] status yangilanishlari:', statuses.map((s) => `${s.id}:${s.status}`).join(', '));
   }
@@ -77,6 +78,12 @@ const server = http.createServer(async (req, res) => {
       if (!fs.existsSync(file)) return json(res, 404, { error: 'public/index.html topilmadi' });
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       return res.end(fs.readFileSync(file));
+    }
+
+    if (req.method === 'GET' && (p === '/privacy' || p === '/privacy-policy')) {
+      const html = '<!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><title>Maxfiylik siyosati</title></head><body><h1>Maxfiylik siyosati</h1><p>Bu ilova WhatsApp orqali xabarlar qabul qiladi va javob beradi. Ma\'lumotlar faqat xizmat ko\'rsatish maqsadida ishlatiladi va uchinchi tomonlarga berilmaydi.</p></body></html>';
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+      return res.end(html);
     }
 
     if (req.method === 'GET' && p === '/api/health') {
@@ -144,6 +151,7 @@ const server = http.createServer(async (req, res) => {
       let payload = {};
       try { payload = JSON.parse(raw.toString('utf8') || '{}'); } catch { return json(res, 400, { error: 'JSON xato' }); }
       console.log('[whatsapp] POST webhook keldi. object=', payload?.object, 'entries=', (payload?.entry || []).length);
+      // Meta tez 200 kutadi: avval javob beramiz, keyin xabarni qayta ishlaymiz.
       json(res, 200, { received: true });
       processWhatsAppPayload(payload).catch((e) => console.error('[whatsapp] xatolik:', e?.stack || e?.message));
       return;

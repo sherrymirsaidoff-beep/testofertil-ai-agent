@@ -120,7 +120,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && p === '/webhook') {
       const raw = await readBody(req, 1024 * 1024);
       if (!verifySignature(raw, req.headers['x-hub-signature-256'], cfg.whatsapp.appSecret)) {
-        console.warn('[whatsapp] imzo noto\'g\'ri, so'rov rad etildi');
+        console.warn("[whatsapp] imzo noto'g'ri, so'rov rad etildi");
         return json(res, 401, { error: 'imzo xato' });
       }
       let payload = {};

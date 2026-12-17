@@ -50,6 +50,10 @@ export async function sendWhatsApp(to, body) {
     signal: AbortSignal.timeout(20000),
   });
   const data = await res.text();
-  if (!res.ok) throw new Error(`WhatsApp yuborish xatosi HTTP ${res.status}: ${data.slice(0, 300)}`);
+  if (!res.ok) {
+    console.error('[whatsapp] yuborish xatosi:', res.status, data.slice(0, 500));
+    throw new Error(`WhatsApp yuborish xatosi HTTP ${res.status}: ${data.slice(0, 300)}`);
+  }
+  console.log('[whatsapp] yuborish muvaffaqiyatli:', res.status, data.slice(0, 200));
   return data;
 }

@@ -38,17 +38,31 @@ function readBody(req, limit = 1024 * 1024) {
 }
 
 async function processWhatsAppPayload(payload) {
-  for (const msg of extractIncomingMessages(payload)) {
+  const msgs = extractIncomingMessages(payload);
+  console.log('[whatsapp] webhook payload qabul qilindi. xabarlar soni:', msgs.length, 'entry:', (payload?.entry || []).length);
+  if (msgs.length === 0) {
+    const statuses = (payload?.entry || []).flatMap((e) => (e.changes || []).flatMap((c) => c.value?.statuses || []));
+    if (statuses.length) console.log('[whatsapp] status yangilanishlari:', statuses.map((s) => `${s.id}:${s.status}`).join(', '));
+  }
+  for (const msg of msgs) {
+    console.log('[whatsapp] kiruvchi xabar:', { id: msg.id, from: msg.from, text: String(msg.text).slice(0, 80) });
     if (msg.id) {
-      if (seenMessageIds.has(msg.id)) continue;
+      if (seenMessageIds.has(msg.id)) { console.log('[whatsapp] takroriy xabar o\'tkazib yuborildi:', msg.id); continue; }
       seenMessageIds.add(msg.id);
       if (seenMessageIds.size > 1000) seenMessageIds.delete(seenMessageIds.values().next().value);
     }
     try {
       const result = await handleMessage({ phone: msg.from, text: msg.text, source: 'whatsapp' });
-      if (result.reply) await sendWhatsApp(msg.from, result.reply);
+      console.log('[whatsapp] agent javobi:', { reply: String(result.reply || '').slice(0, 120), provider: result.provider, llmError: result.llmError });
+      if (result.reply) {
+        await sendWhatsApp(msg.from, result.reply);
+        console.log('[whatsapp] javob yuborildi:', msg.from);
+      } else {
+        console.warn('[whatsapp] javob bo\'sh, yuborilmadi:', msg.id);
+      }
     } catch (err) {
-      console.error('[whatsapp] xatolik:', err.message);
+      console.error('[whatsapp] xatolik:', err?.stack || err?.message || err);
+      if (msg.id) seenMessageIds.delete(msg.id);
     }
   }
 }
@@ -107,33 +121,37 @@ const server = http.createServer(async (req, res) => {
 
     // ---- WhatsApp Cloud API webhook ----
     if (req.method === 'GET' && p === '/webhook') {
+      const cur = getConfig();
       const mode = url.searchParams.get('hub.mode');
       const token = url.searchParams.get('hub.verify_token');
       const challenge = url.searchParams.get('hub.challenge');
-      if (mode === 'subscribe' && cfg.whatsapp.verifyToken && token === cfg.whatsapp.verifyToken) {
+      if (mode === 'subscribe' && cur.whatsapp.verifyToken && token === cur.whatsapp.verifyToken) {
         res.writeHead(200, { 'content-type': 'text/plain' });
         return res.end(challenge || '');
       }
+      console.warn('[whatsapp] webhook verify xato:', { mode, token });
       return json(res, 403, { error: 'verify_token mos emas' });
     }
 
     if (req.method === 'POST' && p === '/webhook') {
+      const cur = getConfig();
       const raw = await readBody(req, 1024 * 1024);
-      if (!verifySignature(raw, req.headers['x-hub-signature-256'], cfg.whatsapp.appSecret)) {
-        console.warn("[whatsapp] imzo noto'g'ri, so'rov rad etildi");
+      const sig = req.headers['x-hub-signature-256'];
+      if (!verifySignature(raw, sig, cur.whatsapp.appSecret)) {
+        console.warn('[whatsapp] imzo noto\'g\'ri, so\'rov rad etildi. sig=', sig, 'appSecretSet=', Boolean(cur.whatsapp.appSecret));
         return json(res, 401, { error: 'imzo xato' });
       }
       let payload = {};
       try { payload = JSON.parse(raw.toString('utf8') || '{}'); } catch { return json(res, 400, { error: 'JSON xato' }); }
-      // Meta tez 200 kutadi: avval javob beramiz, keyin xabarni qayta ishlaymiz.
+      console.log('[whatsapp] POST webhook keldi. object=', payload?.object, 'entries=', (payload?.entry || []).length);
       json(res, 200, { received: true });
-      processWhatsAppPayload(payload).catch((e) => console.error('[whatsapp] xatolik:', e.message));
+      processWhatsAppPayload(payload).catch((e) => console.error('[whatsapp] xatolik:', e?.stack || e?.message));
       return;
     }
 
     return json(res, 404, { error: 'Topilmadi' });
   } catch (err) {
-    console.error('[server] xatolik:', err.message);
+    console.error('[server] xatolik:', err);
     if (!res.headersSent) json(res, 500, { error: 'Server xatosi' });
   }
 });
